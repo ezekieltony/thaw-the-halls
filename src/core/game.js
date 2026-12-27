@@ -1,4 +1,3 @@
-/** Game director: owns the scene, the state machine and the rules that connect every system. */
 import * as THREE from 'three';
 import { BOSS, DELIVERY, DIFFICULTY, ENEMIES, GIFT, LEVELS, MATCH, PLAYER, RUN, SPIRIT, STAGES } from '../config.js';
 import { BEND, damp, pick } from './toolkit.js';
@@ -17,10 +16,9 @@ import { Effects } from '../systems/effects.js';
 
 const FESTIVE = [0xffd45c, 0xff5a5a, 0x5fe08a, 0x6cc4ff];
 const ICY = [0xbdf0ff, 0x74d2ff, 0xffffff];
-/** States in which the sleigh is under player control. */
 const PLAYING = new Set(['run', 'boss']);
 const CHAPTERS = ['Chapter one', 'Chapter two', 'Chapter three', 'Chapter four'];
-const SONGS = ['ride', 'wish', 'deck', 'merry'];   // one carol per chapter
+const SONGS = ['ride', 'wish', 'deck', 'merry'];
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const ease = (v) => { const t = clamp01(v); return t * t * (3 - 2 * t); };
 
@@ -64,7 +62,6 @@ export class Game {
     this.toTitle();
   }
 
-  /* ---------- State changes ---------- */
   toTitle() {
     this.reset();
     this.state = 'title';
@@ -124,7 +121,6 @@ export class Game {
     this.checkpoint = { boss, state: { xp, score, saved, met, delivered, runTime } };
   }
 
-  /** Continue from the start of the current chapter, or from the boss. */
   retry() {
     const { boss, state } = this.checkpoint;
     this.reset();
@@ -146,7 +142,7 @@ export class Game {
     try {
       best = Number(localStorage.getItem('thaw-best')) || 0;
       if (this.score > best) localStorage.setItem('thaw-best', String(Math.round(this.score)));
-    } catch { /* storage unavailable */ }
+    } catch {}
     this.sound.play(won ? 'ride' : null);
     this.hud.result({
       won, score: Math.round(this.score), saved: this.saved, met: this.met, best: Math.round(best),
@@ -154,7 +150,6 @@ export class Game {
     });
   }
 
-  /* ---------- Player intents ---------- */
   steer(direction) { if (PLAYING.has(this.state) && this.sleigh.steer(direction)) this.sound.noise({ d: 0.12, v: 0.08, f: 1400 }); }
   hop() { if (PLAYING.has(this.state) && this.sleigh.hop()) this.sound.hop(); }
 
@@ -178,7 +173,6 @@ export class Game {
 
   cycleGift(direction) { this.selectGift((this.gift + direction + WISHES.length) % WISHES.length); }
 
-  /* ---------- Rules ---------- */
   randomWish() { return Math.floor(Math.random() * WISHES.length); }
 
   addHouse() {
@@ -266,18 +260,13 @@ export class Game {
     this.hud.popup(text, (v.x + 1) / 2, (1 - v.y) / 2);
   }
 
-  /* ---------- Shooting ---------- */
   screenPoint(x, y, z) {
     const v = new THREE.Vector3(x, y, z).applyMatrix4(this.camera.matrixWorldInverse);
     v.y -= v.z * v.z * BEND;
     return v.applyMatrix4(this.camera.projectionMatrix);
   }
 
-  /**
-   * Targets ordered by what the player most likely means: nearest the cursor when clicking,
-   * nearest in the sleigh's own lane otherwise. `locked` marks targets the first gift may home in on;
-   * extra gifts from later weapon tiers may seek the rest.
-   */
+  // nearest to the cursor when clicking, otherwise nearest in our lane
   findTargets() {
     const list = [];
     for (const s of this.snowmen) {
@@ -297,7 +286,6 @@ export class Game {
         t.rank = Math.hypot((p.x - this.input.pointer.x) * this.camera.aspect, p.y - this.input.pointer.y) - (t.boss ? 0.3 : 0);
         t.locked = t.rank < (t.house ? Math.max(GIFT.cursorReach, 5 / Math.abs(t.z)) : GIFT.cursorReach);
       } else {
-        // From an outer lane, spare gifts fly to the houses on that side.
         t.locked = t.boss || Math.abs(t.x - this.sleigh.x) < (t.house ? 11 : GIFT.laneReach);
         t.rank = Math.abs(t.x - this.sleigh.x) * 5 + Math.abs(t.z) * (t.boss ? 1.6 : 1) + (t.locked ? 0 : 500) + (t.house ? 60 : 0);
       }
@@ -367,7 +355,6 @@ export class Game {
     }
   }
 
-  /** On Easy any present will do. On Hard it has to be the one he wished for. */
   fits(wanted, given) { return !this.rules.wishes || wanted === given; }
 
   giveGift(snowman, wish, share = 1, splash = false) {
@@ -379,7 +366,6 @@ export class Game {
     }
   }
 
-  /** Wrong present: a dull thud, and now and then a reminder of what was wanted. */
   refuse(wish) {
     if (this.time > (this.nextThud ?? 0)) { this.nextThud = this.time + 0.15; this.sound.wrong(); }
     if (this.time < this.wrongHintAt) return;
@@ -413,12 +399,11 @@ export class Game {
     }
   }
 
-  /* ---------- Frame update ---------- */
   step(realDt) {
     let dt = realDt;
     this.time += dt;
-    if (this.freeze > 0) { this.freeze -= dt; dt *= 0.08; }                                   // punch on every thaw
-    if (this.special && this.special.t > 1.62 && this.special.t < 1.86) dt *= 0.28;           // slow motion as the tree lands
+    if (this.freeze > 0) { this.freeze -= dt; dt *= 0.08; }
+    if (this.special && this.special.t > 1.62 && this.special.t < 1.86) dt *= 0.28;
     let worldSpeed = this.speed;
     if (this.state === 'title') worldSpeed = 11;
     if (this.state === 'lost') worldSpeed = this.speed = damp(this.speed, 0, 2, dt);
@@ -544,7 +529,6 @@ export class Game {
     }
   }
 
-  /** Rescued snowmen hop along beside the sleigh for the rest of the ride. */
   updateAllies(dt) {
     const leaping = this.snowmen.filter((s) => s.active && s.thawed && !s.seat.aboard).length;
     this.allies.forEach((ally, i) => {
@@ -554,7 +538,6 @@ export class Game {
     });
   }
 
-  /** In the boss fight everyone you saved pelts Lord Frostbite together. */
   throwSnowballs(dt) {
     const helpers = Math.min(BOSS.allyCap, this.saved);
     this.boss.allies -= dt;
@@ -579,7 +562,6 @@ export class Game {
     }
   }
 
-  /** Buff Santa leaps from the sleigh and brings the Christmas tree down. */
   updateSpecial(dt) {
     const s = this.special;
     s.t += dt;
@@ -621,7 +603,7 @@ export class Game {
       if (s.finisher) return this.finish(true);
       this.state = s.resume;
       this.sleigh.invulnerable = 1.2;
-      if (this.boss.active) this.hitBoss(0); // may trigger the second phase or the finale
+      if (this.boss.active) this.hitBoss(0); // can start phase two or the finale
     }
   }
 

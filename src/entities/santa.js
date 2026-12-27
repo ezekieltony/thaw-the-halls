@@ -1,4 +1,3 @@
-/** Santa in two forms: the jolly gunner on the sleigh and the buffed tree-swinger. Both face -z. */
 import * as THREE from 'three';
 import { sculpt, box, sph, cyl, cone, ring, capsule, tube, halo } from '../core/toolkit.js';
 
@@ -47,7 +46,6 @@ export function createSanta() {
     ...headParts(1.42, false),
   ]));
 
-  // Both arms brace the gift blaster.
   const gun = new THREE.Group();
   gun.position.set(0.12, 0.62, -0.35);
   gun.add(sculpt('gift-blaster', () => {
@@ -83,7 +81,6 @@ export function createBuffSanta() {
       { g: box(0.42, 0.36, 0.1), c: GOLD, p: [0, 1.4, -0.7] },
       { g: ring(0.72, 0.17), c: FUR, p: [0, 1.15, 0], r: [Math.PI / 2, 0, 0] },
       { g: ring(0.8, 0.24), c: FUR, p: [0, 2.95, 0.05], r: [Math.PI / 2, 0, 0], s: [1.15, 0.85, 1] },
-      // Cape, the main thing seen from the chase camera
       { g: new THREE.CylinderGeometry(0.95, 1.55, 2.6, 14, 1, true, -1.25, 2.5), c: 0x9d1622, p: [0, 1.55, 0.15] },
       { g: new THREE.TorusGeometry(1.55, 0.16, 6, 14, 2.5), c: FUR, p: [0, 0.26, 0.15], r: [Math.PI / 2, 0, 0.32] },
       { g: box(0.2, 1.7, 0.1), c: LEATHER, p: [0, 2.25, -0.72], r: [0, 0, 0.75] },
@@ -99,7 +96,7 @@ export function createBuffSanta() {
     return parts;
   }));
 
-  const arms = new THREE.Group();   // pivots at the shoulders; rotate x to swing the tree
+  const arms = new THREE.Group();
   arms.position.y = 2.75;
   arms.add(sculpt('buff-arms', () => {
     const parts = [];

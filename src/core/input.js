@@ -1,6 +1,4 @@
-/** Keyboard, mouse and touch, translated into game intents. */
 export class Input {
-  /** @param {HTMLElement} surface @param {{lane,hop,gift,cycle,special,pause,mute}} on callbacks */
   constructor(surface, on) {
     this.on = on;
     this.keyFire = false;
@@ -15,7 +13,7 @@ export class Input {
     addEventListener('contextmenu', (e) => { if (e.target === surface) e.preventDefault(); });
     surface.addEventListener('wheel', (e) => {
       e.preventDefault();
-      if (e.timeStamp - (this.wheelAt ?? 0) < 140) return; // one notch, one gift
+      if (e.timeStamp - (this.wheelAt ?? 0) < 140) return; // one gift per notch
       this.wheelAt = e.timeStamp;
       this.on.cycle(Math.sign(e.deltaY) || 1);
     }, { passive: false });
@@ -38,7 +36,7 @@ export class Input {
       KeyE: () => this.on.special(), KeyP: () => this.on.pause(), Escape: () => this.on.pause(), KeyM: () => this.on.mute(),
     };
     if (e.code === 'Space') {
-      if (e.target instanceof HTMLButtonElement) return; // let Space press focused buttons
+      if (e.target instanceof HTMLButtonElement) return;
       if (!e.repeat) this.on.hop();
       e.preventDefault();
     } else if (e.code === 'KeyF') {

@@ -1,4 +1,3 @@
-/** Entry point: renderer, wiring between input, UI and game, and the frame loop. */
 import * as THREE from 'three';
 import { Game } from './core/game.js';
 import { Input } from './core/input.js';
@@ -35,7 +34,6 @@ function setPaused(value) {
   game.input.release();
 }
 
-/** Rules and difficulty, shown before every ride. */
 function brief() { hud.show('brief'); $('ride').focus({ preventScroll: true }); }
 
 function play() { paused = false; sound.unlock(); sound.pause(false); game.startRun(); }
@@ -53,10 +51,10 @@ game.input = new Input(canvas, {
 function chooseDifficulty(name) {
   game.setDifficulty(name);
   hud.setDifficulty(name);
-  try { localStorage.setItem('thaw-difficulty', name); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('thaw-difficulty', name); } catch {}
 }
 let remembered = 'easy';
-try { if (localStorage.getItem('thaw-difficulty') === 'hard') remembered = 'hard'; } catch { /* storage unavailable */ }
+try { if (localStorage.getItem('thaw-difficulty') === 'hard') remembered = 'hard'; } catch {}
 chooseDifficulty(remembered);
 
 const clicks = {
@@ -94,7 +92,7 @@ addEventListener('resize', resize);
 resize();
 game.snapCamera = true;
 
-/** Lower the resolution, then drop shadows, if the device cannot keep up. */
+// drop resolution first, then shadows, if the game runs slow
 let slowFrames = 0;
 function adaptQuality(ms) {
   slowFrames = ms > 25 ? slowFrames + 1 : Math.max(0, slowFrames - 0.5);
@@ -114,7 +112,7 @@ function frame(now) {
   renderer.render(game.scene, game.camera);
 }
 
-// ?debug exposes the game for automated play-testing instead of running in real time.
+// ?debug lets a test script step the game by hand
 if (params.has('debug')) window.__thaw = { game, renderer, hud };
 else renderer.setAnimationLoop(frame);
 $('loading').remove();

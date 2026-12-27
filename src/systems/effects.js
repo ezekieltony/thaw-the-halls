@@ -1,4 +1,3 @@
-/** Sparkle particles, shock rings and screen shake. */
 import * as THREE from 'three';
 import { additive, rand } from '../core/toolkit.js';
 
@@ -48,7 +47,6 @@ export class Effects {
     }
   }
 
-  /** Solid lumps of snow (or ice) that fly off, bounce and shrink. */
   chunks(x, y, z, count = 8, ice = false) {
     for (let i = 0; i < count; i++) {
       const index = this.lumpCursor;

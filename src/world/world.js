@@ -1,13 +1,11 @@
-/** Sky, road, roadside scenery, snowfall and lighting, all blended between stages. */
 import * as THREE from 'three';
 import { RAGE, STAGES } from '../config.js';
 import { sculpt, box, sph, cyl, cone, ring, tube, halo, rand, pick } from '../core/toolkit.js';
 
 const ROAD_WIDTH = 13;
 const LOOP = 210;
-const DRIFT = 24;       // world units covered by one snow-drift tile
+const DRIFT = 24;
 
-/* ---------- Scenery models ---------- */
 const pine = (id, tint) => () => {
   const g = sculpt(id, () => {
     const parts = [{ g: cyl(0.3, 0.42, 1.4, 7), c: 0x5a3c2c, p: [0, 0.6, 0] }];
@@ -52,7 +50,6 @@ const cottages = [
 ];
 export const createCottage = (i) => cottages[i % cottages.length]();
 
-/** The same cottage cast in gold, keeping light and dark parts apart. */
 export const createGoldenCottage = cottage('cottage-gold', 0xc98d5e, 0x8c3040, (c) => {
   const { r, g, b } = new THREE.Color(c);
   const light = Math.sqrt(r * 0.3 + g * 0.6 + b * 0.1);
@@ -126,7 +123,6 @@ const SCATTER = [
 ];
 const ROADSIDE = [['lamp', 'cane'], ['lamp', 'mound', 'cane'], ['lamp', 'lantern'], ['spire', 'lamp'], ['spire']];
 
-/* ---------- Procedural textures ---------- */
 function canvasTexture(w, h, draw) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -152,15 +148,13 @@ const roadTexture = () => canvasTexture(512, 512, (x, w, h) => {
       x.fill();
     }
   }
-  // snow drifts over the stones; drawn wrapped so the texture tiles
+  // drawn three times so the texture tiles
   const blob = (cx, cy, rx, ry, a) => { for (const o of [-h, 0, h]) { x.fillStyle = `rgba(236,243,255,${a})`; x.beginPath(); x.ellipse(cx, cy + o, rx, ry, 0, 0, 7); x.fill(); } };
   for (let i = 0; i < 26; i++) blob((i * 197) % w, (i * 131) % h, 14 + (i * 7) % 30, 8 + (i * 5) % 20, 0.75);
   for (let i = 0; i < 18; i++) { blob((i * 31) % 30, i * 30, 34, 26, 1); blob(w - (i * 23) % 30, i * 30, 34, 26, 1); }
-  // lane guides worn into the snow
   for (const lane of [w / 3, (2 * w) / 3]) for (let i = 0; i < 4; i++) blob(lane, i * 128 + 30, 5, 34, 0.9);
 });
 
-/** Soft wind-blown drifts so the open snow has a sense of speed. */
 const driftTexture = () => canvasTexture(256, 256, (x, w, h) => {
   x.fillStyle = '#eef2fb';
   x.fillRect(0, 0, w, h);
@@ -180,7 +174,6 @@ const flakeTexture = () => canvasTexture(32, 32, (x) => {
   x.fillRect(0, 0, 32, 32);
 });
 
-/* ---------- Sky ---------- */
 const skyMaterial = () => new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
   uniforms: { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, low: { value: new THREE.Color() }, haze: { value: new THREE.Color() }, aurora: { value: 0 }, time: { value: 0 } },
@@ -259,13 +252,11 @@ export class World {
     this.blend(0);
   }
 
-  /** Start at a later chapter, used by checkpoints. */
   jumpTo(progress) {
     this.blend(progress);
     for (const slot of this.slots) this.dress(slot);
   }
 
-  /** Remove scenery that would overlap a delivery house. */
   makeRoom(house) {
     for (const slot of this.slots) {
       if (slot.side === Math.sign(house.x) && Math.abs(slot.z - house.z) < 7 && Math.abs(slot.x) < 21) slot.object.visible = false;
@@ -283,7 +274,6 @@ export class World {
     this.scene.add(this.snow);
   }
 
-  /** Give a roadside slot a new model that fits the current stage. */
   dress(slot) {
     if (slot.object) {
       slot.object.visible = false;
@@ -308,7 +298,6 @@ export class World {
     o.scale.setScalar(near ? (slot.type === 'spire' ? 0.55 : 0.95) : rand(0.85, 1.45));
   }
 
-  /** Hide scenery on the camera side while the tree smash plays out in profile. */
   clearView(clear) {
     for (const slot of this.slots) if (slot.side > 0) slot.object.visible = !clear;
   }
@@ -319,7 +308,6 @@ export class World {
     this.scene.add(this.gateObject);
   }
 
-  /** Blend sky, fog and light for overall progress 0..1 (1 = boss arena). */
   blend(progress) {
     let i = STAGES.length - 1;
     while (i > 0 && progress < STAGES[i].at) i--;

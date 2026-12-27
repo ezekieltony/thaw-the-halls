@@ -1,4 +1,3 @@
-/** Frozen-hearted snowmen, their thawed selves, and the giant Lord Frostbite. All face +z (the player). */
 import * as THREE from 'three';
 import { sculpt, box, sph, cyl, cone, ring, capsule, tube, halo, rand } from '../core/toolkit.js';
 import { createWishBubble, setWish } from '../core/wishes.js';
@@ -121,7 +120,6 @@ export function createIceBall(radius = 0.6) {
   return ball;
 }
 
-/** The giant. Built at 1:1 with a snowman, then scaled by the boss controller. */
 export function createFrostbite() {
   const root = new THREE.Group();
   root.add(sculpt('boss-body', () => {
@@ -137,7 +135,7 @@ export function createFrostbite() {
       { g: new THREE.OctahedronGeometry(0.2), c: ICE, p: [0, 2.2, 1.45], s: [1.3, 0.9, 0.8] },
     ];
     for (const s of [-1, 1]) {
-      for (let i = 0; i < 8; i++) {   // hanging chain, alternating link orientation
+      for (let i = 0; i < 8; i++) {
         const t = i / 7;
         parts.push({ g: ring(0.15, 0.055, Math.PI * 2, 10), c: 0x76808f, p: [s * (1.75 - t * 0.95), 4.72 - t * 1.5, 0.7 + Math.sin(t * 1.9) * 0.62], r: [0, i % 2 ? 1.3 : 0.2, s * 0.55] });
       }
@@ -163,7 +161,6 @@ export function createFrostbite() {
     }
     return parts;
   }, { outline: 0.06 });
-  // Revealed when the hat flies off: a crown of ice and burning eyes.
   const fury = sculpt('boss-fury', () => {
     const parts = [];
     for (let i = 0; i < 9; i++) {
@@ -227,9 +224,8 @@ export function createFrostbite() {
   return root;
 }
 
-const LEAP_TIME = 0.65; // seconds from thawing to joining the parade
+const LEAP_TIME = 0.65;
 
-/** One enemy on the road. Reused through a pool. */
 export class Snowman {
   constructor(kind, scene) {
     this.kind = kind;
@@ -255,10 +251,6 @@ export class Snowman {
     this.root.rotation.set(0, 0, 0);
   }
 
-  /**
-   * Thawed: leap straight to a place beside the sleigh.
-   * @param {{x: number, z: number, aboard: boolean}} seat `aboard` means the parade is full, so he hops into the sleigh
-   */
   thaw(seat) {
     this.thawed = true;
     this.bubble.visible = false;
@@ -273,7 +265,7 @@ export class Snowman {
     this.age += dt;
     this.hit = Math.max(0, this.hit - dt * 5);
     const { left, right, frozen } = this.root.userData;
-    // Bubbles grow with distance so the wish can be read early, and shake when the gift was wrong.
+    // bubbles get bigger further away so you can read them early
     this.wrong = Math.max(0, this.wrong - dt * 3);
     const size = 1 + Math.max(0, -this.z - 14) / 26;
     this.bubble.scale.setScalar(size);
@@ -286,7 +278,7 @@ export class Snowman {
       this.y = from.y * (1 - t) + Math.sin(t * Math.PI) * 5 + (seat.aboard ? 2.4 * t : 0);
       const size = this.stats.scale + ((seat.aboard ? 0.25 : 0.85) - this.stats.scale) * t;
       this.root.scale.setScalar(size);
-      this.root.rotation.y = t * Math.PI * 3;   // one and a half turns, so he lands facing the road ahead
+      this.root.rotation.y = t * Math.PI * 3;
       this.root.position.set(this.x, this.y, this.z);
       return;
     } else {

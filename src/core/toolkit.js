@@ -1,11 +1,6 @@
-/**
- * Modelling toolkit: everything in the game is sculpted from primitives in code.
- * `sculpt()` merges coloured parts into one mesh plus an ink outline, giving the
- * hand-illustrated look of the concept art at one draw call per layer.
- */
 import * as THREE from 'three';
 
-/* ---------- Curved world: bend every built-in material away from the camera ---------- */
+// bend the world away from the camera (shadows keep the normal projection)
 const flatChunk = THREE.ShaderChunk.project_vertex;
 export const BEND = 0.0011;
 THREE.ShaderLib.depth.vertexShader =
@@ -13,7 +8,6 @@ THREE.ShaderLib.depth.vertexShader =
 THREE.ShaderChunk.project_vertex = flatChunk.replace(
   'gl_Position =', `mvPosition.y -= mvPosition.z * mvPosition.z * ${BEND};\ngl_Position =`);
 
-/* ---------- Shared materials ---------- */
 const ramp = new THREE.DataTexture(new Uint8Array([120, 185, 235, 255]), 4, 1, THREE.RedFormat);
 ramp.minFilter = ramp.magFilter = THREE.NearestFilter;
 ramp.needsUpdate = true;
@@ -33,7 +27,6 @@ export const additive = (color, opacity = 1) => new THREE.MeshBasicMaterial({
   color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
 });
 
-/* ---------- Primitive shorthands ---------- */
 export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 export const sph = (r, w = 16, h = 12) => new THREE.SphereGeometry(r, w, h);
 export const cyl = (top, bottom, h, s = 12) => new THREE.CylinderGeometry(top, bottom, h, s);
@@ -42,7 +35,7 @@ export const ring = (r, t, arc = Math.PI * 2, s = 18) => new THREE.TorusGeometry
 export const capsule = (r, len) => new THREE.CapsuleGeometry(r, len, 5, 12);
 export const tube = (points, r, seg = 10) =>
   new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))), seg, r, 6);
-/** Extrude a side profile given as [forward, up] points; forward maps to -z. */
+// side profile, points are [forward, up]
 export function profile(points, thickness) {
   const shape = new THREE.Shape();
   shape.moveTo(...points[0]);
@@ -53,7 +46,6 @@ export function profile(points, thickness) {
   return g;
 }
 
-/* ---------- Merging ---------- */
 const matrix = new THREE.Matrix4();
 const quaternion = new THREE.Quaternion();
 const euler = new THREE.Euler();
@@ -69,7 +61,7 @@ function bake(part, thickness) {
 
   const pos = g.attributes.position.array;
   const nor = g.attributes.normal.array;
-  // Average normals at shared corners so the outline hull has no gaps.
+  // average normals at shared corners or the outline gets gaps
   const sums = new Map();
   const key = (i) => `${pos[i].toFixed(2)},${pos[i + 1].toFixed(2)},${pos[i + 2].toFixed(2)}`;
   for (let i = 0; i < pos.length; i += 3) {
@@ -104,11 +96,7 @@ function merge(parts, thickness) {
 
 const cache = new Map();
 
-/**
- * @param {string} id cache key; geometry is built once and shared by all instances
- * @param {() => object[]} makeParts parts: {g geometry, c colour, p position, r rotation, s scale, lit:false for glowing, flat}
- * @param {{outline?: number, shadow?: boolean}} options
- */
+// merges coloured parts into one mesh + outline, cached by id
 export function sculpt(id, makeParts, { outline = 0.045, shadow = true } = {}) {
   if (!cache.has(id)) {
     const parts = makeParts();
@@ -131,7 +119,6 @@ export function sculpt(id, makeParts, { outline = 0.045, shadow = true } = {}) {
   return group;
 }
 
-/** Soft round glow used for lanterns, windows and magic. */
 let glowTexture;
 export function halo(color, size, opacity = 0.7) {
   if (!glowTexture) {

@@ -1,32 +1,69 @@
-# Game design
+# Game design notes
 
-## Pillars
+## Main ideas
 
-1. **Giving is the verb.** The player's only attack is a gift, and choosing the right one is the main skill.
-2. **Kindness compounds.** Each rescue adds score, spirit and a helper for the finale.
-3. **Readable at speed.** Three lanes, bold outlines, and a warning before every boss attack.
+1. The only thing you can do to an enemy is give him a present.
+2. Saving people pays off later, because they help you with the boss.
+3. You should always be able to see what's coming. There are only three lanes, and every boss attack gives a warning.
 
-## Flow
+## How a run goes
 
-Title → story (three pages, can be skipped) → briefing and difficulty → 168-second ride through four chapters → boss → ending.
+Title, story (can be skipped), "Before you ride" screen where you pick Easy or Hard, then a 168 second ride through four chapters, the boss and the ending.
 
-The first 13 seconds are scripted. They teach steering, firing, jumping and power-ups one at a time, and random patterns start after that.
+The first 13 seconds are always the same, so new players get to try moving, firing, jumping and picking things up. After that the waves are random.
 
-## Difficulty
+## Easy and Hard
 
 | | Easy | Hard |
 |---|---|---|
-| Gifts | One sack | Scarf, cocoa and teddy |
-| Snowmen | Any gift thaws them | Only the gift in the bubble works. The wrong one does nothing |
-| Boss | Any gift hurts him | Only the gift he wishes for, which changes every seven seconds |
+| Gifts | One | Scarf, cocoa and teddy |
+| Snowmen | Any gift works | Only the gift above his head works |
+| Boss | Any gift works | Only the one he wants, and it changes every 7 seconds |
 
-On Hard the right gift does five times the damage: enough to thaw anyone but a pothead almost at once. Snowmen in one wave usually share a wish, which keeps the number of switches manageable. Bubbles grow with distance so they can be read early, and each wish has its own colour and icon.
+Snowmen in the same wave usually want the same thing, otherwise there's too much switching. The bubbles get bigger with distance so you have time to read them.
 
-The briefing before each ride shows the rules of the chosen difficulty with pictures from the game.
+## Snowmen
 
-## Deliveries
+| Type | Health | What he does |
+|---|---|---|
+| Walker | 10 | Walks straight at you |
+| Runner | 20 | Fast, changes lanes |
+| Pothead | 50 | Slow but tough |
+| Thrower | 20 | Stands still and throws spiked ice. You can shoot the ice or jump it |
 
-Every five to nine seconds a house comes up by the road. It turns entirely gold, with a chime, at the moment a gift can reach it, and turns back when the chance has passed. Any gift earns 300 points, XP and spirit. Mouse players click the house; keyboard and touch players drive in the lane on that side.
+Health goes up by as much as 130% by the end of the ride, since your weapon gets better too.
+
+## Weapon levels
+
+| Level | XP | Name | What changes |
+|---|---|---|---|
+| 1 | 0 | Gift Blaster | One gift at a time |
+| 2 | 220 | Quick Wrapping | Fires faster |
+| 3 | 650 | Twin Presents | Second gift goes for another snowman |
+| 4 | 1350 | Party Poppers | Splash |
+| 5 | 2300 | Sack of Plenty | Three gifts, bigger splash |
+
+## Golden houses
+
+A house shows up every five to nine seconds. It turns gold only while a gift can reach it, so gold always means "now". Each delivery is worth 300 points plus some XP and spirit.
+
+## Lord Frostbite
+
+| Attack | Warning | What to do |
+|---|---|---|
+| Ice balls | Two red lanes | Go to the free lane or shoot the ice |
+| Ground wave | All lanes red | Jump |
+| Frost breath | Two red lanes | Stay in the free lane |
+| More snowmen (below 75% health) | He raises his arms | Thaw them, they fill the star |
+| Icicles (phase two) | Red circle under you | Keep moving |
+
+At half health his hat flies off and phase two starts. You can't skip it with one big hit. At zero health he's only stunned, and you finish the fight with the tree.
+
+## Keeping it fair
+
+- Tall ice never blocks all three lanes
+- After a hit you're safe for 1.5 seconds
+- If you lose, you restart the chapter or the boss fight and keep your XP
 
 ## Music
 
@@ -36,45 +73,4 @@ Every five to nine seconds a house comes up by the road. It turns entirely gold,
 | The Whispering Pines | We Wish You a Merry Christmas |
 | Lantern Lake | Deck the Halls |
 | Shiverglass Pass | God Rest Ye Merry, Gentlemen |
-| Frostbite's Hollow | Shchedryk (Carol of the Bells) |
-
-## Snowmen
-
-| Type | Base health | Behaviour | Answer |
-|---|---|---|---|
-| Walker | 10 | Walks straight at you | Match its lane and fire |
-| Runner | 20 | Fast, changes lanes | Lead it or aim with the mouse |
-| Pothead | 50 | Slow and armoured | Sustained fire, or dodge |
-| Thrower | 20 | Stands still, throws spiked ice | Shoot the ice or hop over it |
-
-Health rises by up to 130% over the ride, to keep pace with weapon upgrades.
-
-## Weapon tiers
-
-| Level | XP | Name | Effect |
-|---|---|---|---|
-| 1 | 0 | Gift Blaster | Single shot |
-| 2 | 220 | Quick Wrapping | 35% faster |
-| 3 | 650 | Twin Presents | A second gift that seeks another target |
-| 4 | 1350 | Party Poppers | Splash thaw |
-| 5 | 2300 | Sack of Plenty | Three gifts, larger splash |
-
-## Lord Frostbite
-
-| Attack | Warning | Answer |
-|---|---|---|
-| Ice volley | Two lanes glow red | Move to the clear lane, or shoot the ice |
-| Ground wave | All lanes glow red | Hop |
-| Frost breath | Two lanes glow red | Stay in the clear lane |
-| Reinforcements (below 75% health) | Arms raised | Thaw them to charge the star |
-
-At half health his hat flies off, the arena turns red, and icicles begin to fall on wherever the player stands. A big hit cannot skip this phase.
-
-At zero health he is stunned, and only the Tannenbaum Smash can finish the fight, so every winning run ends on the big moment.
-
-## Fairness rules
-
-- Hazards never block all three lanes, unless every one of them can be hopped.
-- A hit gives 1.5 seconds of safety.
-- Losing restarts the current chapter, or the boss fight, with XP and rescues kept.
-- Easy leaves longer gaps between boss attacks.
+| Boss | Carol of the Bells |

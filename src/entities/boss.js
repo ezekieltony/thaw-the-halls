@@ -1,4 +1,3 @@
-/** Lord Frostbite's battle logic: telegraphed attacks, stagger and thaw. */
 import * as THREE from 'three';
 import { BOSS, LANES, PLAYER } from '../config.js';
 import { additive, damp, pick } from '../core/toolkit.js';
@@ -20,7 +19,6 @@ export class Boss {
     });
     this.bubble = createWishBubble(3.4);
     scene.add(this.bubble);
-    // Icicles drop on wherever the player stands; a ring marks each landing spot.
     this.icicles = Array.from({ length: 6 }, () => {
       const mesh = new THREE.Mesh(new THREE.ConeGeometry(0.9, 5, 6), new THREE.MeshToonMaterial({ color: 0xa5e4ff }));
       mesh.rotation.x = Math.PI;
@@ -59,7 +57,7 @@ export class Boss {
 
   damage(amount) {
     if (this.stunned || this.rageTime > 0) return;
-    // The first phase always ends at the threshold, so a big hit cannot skip the second.
+    // stop at the threshold so a big hit can't skip phase two
     const floor = this.raging ? 0 : this.maxHp * BOSS.rageAt;
     this.hp = Math.max(floor, this.hp - amount);
     this.hit = 1;
@@ -72,7 +70,6 @@ export class Boss {
     this.icicles.forEach((i) => { i.t = -1; i.mesh.visible = i.mark.visible = false; });
   }
 
-  /** True once, when health first reaches the second phase. */
   get readyToRage() { return !this.raging && this.hp <= this.maxHp * BOSS.rageAt; }
 
   rage() {
@@ -98,7 +95,6 @@ export class Boss {
     this.attack = { type: this.last, lanes, t: 0, windup: ['minions', 'icicles'].includes(this.last) ? 0.6 : 1.0 - (1 - this.health) * 0.18, fired: false };
   }
 
-  /** @param {object} game used for player position, spawning and damage */
   update(dt, game, fighting) {
     this.age += dt;
     this.hit = Math.max(0, this.hit - dt * 7);
@@ -146,7 +142,6 @@ export class Boss {
     this.root.rotation.z = Math.sin(this.age * (this.stunned && !this.thawed ? 5 : 2)) * 0.04;
   }
 
-  /** He keeps changing his mind about the present he wants. */
   updateWish(dt, game) {
     this.wishIn -= dt;
     if (this.wishIn <= 0) {
@@ -221,7 +216,6 @@ export class Boss {
       if (!a.hit && z > -6.5 && z < 1.2 && game.sleigh.y < PLAYER.hopClearance * 0.7) { a.hit = true; game.hurt(); }
       if (z > 14) { this.wave.visible = false; this.finish(); }
     } else if (a.type === 'breath') {
-      // The beam sweeps from one marked lane to the other.
       const t = Math.min(1, after / 1.1);
       const [from, to] = a.lane === a.lanes[0] ? a.lanes : [...a.lanes].reverse();
       const jump = Math.abs(from - to) === 2 && t > 0.35 && t < 0.65;

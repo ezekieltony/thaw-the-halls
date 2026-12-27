@@ -1,22 +1,22 @@
-/** Central tuning file. Every gameplay number a designer may want to change lives here. */
+// all the numbers for balancing the game
 export const LANES = [-3.7, 0, 3.7];
 
 export const RUN = {
-  duration: 168,         // seconds before the boss arrives
-  startSpeed: 21,        // world units per second
+  duration: 168,
+  startSpeed: 21,
   endSpeed: 34,
   bossSpeed: 25,
   spawnZ: -125,
-  hardening: 1.3,        // extra snowman health by the end of the ride (1.3 = +130%)
+  hardening: 1.3,        // +130% snowman health by the end
   despawnZ: 16,
 };
 
 export const PLAYER = {
   maxHearts: 5,
-  laneSharpness: 11,     // higher = snappier lane change
+  laneSharpness: 11,
   hopVelocity: 13.5,
   gravity: 34,
-  hopClearance: 1.25,    // height needed to clear low hazards
+  hopClearance: 1.25,
   invulnerable: 1.5,
   cookiesPerHeart: 15,
   rapidFireTime: 7,
@@ -24,13 +24,9 @@ export const PLAYER = {
 
 export const GIFT = { speed: 92, fireInterval: 0.26, damage: 10, aimRange: 66, laneReach: 2.3, cursorReach: 0.2 };
 
-/** Damage multiplier for a gift that matches the wish above a snowman's head. The wrong gift does nothing. */
 export const MATCH = 5;
 
-/**
- * Easy: one endless sack of gifts, and any of them thaws anyone.
- * Hard: three kinds of gift, and only the one a snowman wishes for will thaw him. The boss is no exception.
- */
+// easy = any gift works, hard = only the gift shown above the snowman
 export const DIFFICULTY = {
   easy: { label: 'Easy', wishes: false, giftPower: 1.6, spawnGap: 1.1, bossHealth: 0.8,  bossGap: 1.25 },
   hard: { label: 'Hard', wishes: true,  giftPower: 1,   spawnGap: 1.1, bossHealth: 0.85, bossGap: 1 },
@@ -38,7 +34,6 @@ export const DIFFICULTY = {
 
 export const DELIVERY = { score: 300, xp: 25, every: [5.5, 8.5], range: 95 };
 
-/** Weapon tiers unlocked by XP. `xp` is the total needed to reach the tier. */
 export const LEVELS = [
   { xp: 0,    name: 'Gift Blaster',     shots: 1, rate: 1,    splash: 0 },
   { xp: 220,  name: 'Quick Wrapping',   shots: 1, rate: 1.35, splash: 0 },
@@ -58,14 +53,14 @@ export const ENEMIES = {
 
 export const BOSS = {
   hp: 10000,
-  rageAt: 0.5,           // share of health at which the second phase begins
-  rageTime: 2.6,         // seconds of invulnerable transformation
-  wishTime: 7,           // seconds before he changes his mind about the gift he wants
+  rageAt: 0.5,
+  rageTime: 2.6,
+  wishTime: 7,
   z: -29,
-  attackGap: [2.5, 1.5], // seconds between attacks at full / zero health
+  attackGap: [2.5, 1.5],
   treeDamage: 1500,
   allyInterval: 3.4,
-  allyDamage: 9,         // per rescued snowman, capped by allyCap
+  allyDamage: 9,
   allyCap: 14,
 };
 
@@ -82,7 +77,6 @@ export const STAGES = [
     top: 0x0a0d1e, mid: 0x27344f, low: 0x5d87a6, fog: 0x36495f, ground: 0x6f8cb0, sun: 0xb8e4ff, amb: 0x56709a, aurora: 0.6 },
 ];
 
-/** Colours the arena takes on in the boss's second phase. */
 export const RAGE = {
   top: 0x0a0410, mid: 0x3a1238, low: 0xa03a4a, fog: 0x3b2340, ground: 0x6a6c9a, sun: 0xffb0a8, amb: 0x5a4a80, aurora: 0.15,
 };

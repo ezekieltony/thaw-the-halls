@@ -1,14 +1,10 @@
-/**
- * All sound is synthesised with the Web Audio API, so the game ships no audio files.
- * Music: original chiptune arrangements of public-domain melodies. "Jingle Bells" (Pierpont, 1857) and
- * the traditional carols "We Wish You a Merry Christmas", "Deck the Halls" and "God Rest Ye Merry, Gentlemen",
- * one per chapter, then "Shchedryk" (Leontovych, 1916) for the boss.
- */
+// no audio files, everything is played with oscillators
+// all the tunes are old public domain carols
 const midi = (n) => 440 * 2 ** ((n - 69) / 12);
 
 const VOLUME = { master: 1.7, music: 0.8 };
 
-// [midi note, length in eighth notes]
+// [midi note, length in eighths]
 const RIDE = {
   tempo: 196,
   lead: [[76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, 0.5], [76, 4],
@@ -54,10 +50,6 @@ const MERRY = {
   bass: bar([A, A, F, E, A, D, E, E, A, A, F, E, A, D, E, E, D, D, C, A, F, A, G, G, C, F, A, E, A, A, G, G, C, G, A, E, A, A]),
   bassStep: 1, wave: 'triangle',
 };
-/**
- * Shchedryk in full: the famous four-note bell figure, its answer a third higher, the big falling chorus
- * and the rising run. The bell figure keeps ringing underneath (`counter`) whenever the lead moves on.
- */
 const bell = (p, q, r, s) => [[p, 2], [q, 1], [r, 1], [s, 2]];
 const times = (n, list) => Array.from({ length: n }, () => list).flat();
 const BELL = bell(70, 69, 70, 67);
@@ -78,10 +70,10 @@ const SONGS = { ride: RIDE, wish: WISH, deck: DECK, merry: MERRY, duel: DUEL };
 
 export class Sound {
   constructor() {
-    this.muted = false; // every visit starts with sound on
+    this.muted = false;
   }
 
-  /** Must be called from a user gesture. */
+  // browsers only allow this after a click
   unlock() {
     if (this.context) { this.context.resume(); return; }
     const Context = window.AudioContext ?? window.webkitAudioContext;
@@ -91,7 +83,7 @@ export class Sound {
     this.master.gain.value = this.muted ? 0 : VOLUME.master;
     const limiter = this.context.createDynamicsCompressor();
     const output = this.context.createGain();
-    output.gain.value = 0.82; // headroom above the limiter, so big hits do not clip
+    output.gain.value = 0.82;
     this.master.connect(limiter).connect(output).connect(this.context.destination);
     this.musicBus = this.context.createGain();
     this.musicBus.gain.value = VOLUME.music;
@@ -125,7 +117,7 @@ export class Sound {
     const beat = 60 / (tempo * this.rate);
     const now = this.context.currentTime;
     if (this.leadTime === undefined) this.play(Object.keys(SONGS).find((k) => SONGS[k] === this.song));
-    if (this.leadTime < now - 1) this.leadTime = this.bassTime = this.counterTime = now; // tab was asleep
+    if (this.leadTime < now - 1) this.leadTime = this.bassTime = this.counterTime = now; // tab was in the background
     while (this.leadTime < now + 0.25) {
       const [note, length] = lead[this.leadIndex++ % lead.length];
       this.tone({ f: midi(note), at: this.leadTime, d: length * beat * 1.1, v: 0.26, type: wave, bus: this.musicBus });
@@ -141,7 +133,7 @@ export class Sound {
       const index = this.bassIndex++;
       const root = bass[index % bass.length];
       if (root !== null) this.tone({ f: midi(root), at: this.bassTime, d: bassStep * beat, v: 0.32, type: bassStep > 1 ? 'sawtooth' : 'triangle', bus: this.musicBus, cut: 700 });
-      if (bassStep === 1) this.noise({ at: this.bassTime, d: 0.05, v: index % 2 ? 0.1 : 0.05, f: 7500, bus: this.musicBus }); // sleigh bells
+      if (bassStep === 1) this.noise({ at: this.bassTime, d: 0.05, v: index % 2 ? 0.1 : 0.05, f: 7500, bus: this.musicBus });
       else for (let k = 0; k < 6; k += 2) this.noise({ at: this.bassTime + k * beat, d: k ? 0.06 : 0.16, v: k ? 0.1 : 0.3, f: k ? 5000 : 130, bus: this.musicBus });
       this.bassTime += bassStep * beat;
     }

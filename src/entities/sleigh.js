@@ -1,4 +1,3 @@
-/** The player: reindeer team, wheeled sleigh and Santa. Handles steering, hopping and animation. */
 import * as THREE from 'three';
 import { LANES, PLAYER } from '../config.js';
 import { sculpt, box, sph, cyl, cone, ring, capsule, tube, profile, halo, damp } from '../core/toolkit.js';
@@ -66,7 +65,6 @@ function createCarriage() {
       { g: box(2.2, 0.35, 0.8), c: DEEP, p: [0, 1.5, 0.2] },
       { g: cyl(0.09, 0.09, 3.2), c: IRON, p: [0, 0.85, 1.3], r: [0, 0, Math.PI / 2] }, { g: cyl(0.09, 0.09, 3.2), c: IRON, p: [0, 0.85, -1.2], r: [0, 0, Math.PI / 2] },
       { g: box(0.16, 0.16, 5.4), c: WOOD, p: [0, 1.0, -4.3] },
-      // gilded snowflake on the tailboard
       ...[0, 1, 2].map((i) => ({ g: box(0.07, 0.86, 0.06), c: GOLD, p: [0, 1.7, 2.32], r: [0.14, 0, i * Math.PI / 3] })),
       { g: tube([[-1.15, 1.25, 2.27], [-0.95, 1.65, 2.32], [-0.62, 1.4, 2.3], [-0.85, 1.25, 2.28]], 0.045), c: GOLD },
       { g: tube([[1.15, 1.25, 2.27], [0.95, 1.65, 2.32], [0.62, 1.4, 2.3], [0.85, 1.25, 2.28]], 0.045), c: GOLD },
@@ -76,12 +74,10 @@ function createCarriage() {
         { g: tube([[x, 2.55, 2.55], [x, 2.2, 1.5], [x, 1.8, 0], [x, 1.8, -1.2], [x, 2.2, -1.9], [x, 1.72, -2.32]], 0.1, 24), c: GOLD },
         { g: ring(0.24, 0.09), c: GOLD, p: [x, 2.72, 2.75], r: [0, Math.PI / 2, 0] },
         { g: tube([[x, 1.45, -5.6], [x, 1.5, -3.5], [x * 0.6, 1.6, -1.9]], 0.035), c: 0x4b2c1c });
-      // lanterns
       parts.push({ g: box(0.34, 0.46, 0.34), c: 0xffcf6b, p: [x * 1.28, 2.2, 2.5], lit: false },
         { g: cone(0.32, 0.26, 4), c: 0x5d4326, p: [x * 1.28, 2.55, 2.5], r: [0, Math.PI / 4, 0] },
         { g: box(0.42, 0.08, 0.42), c: 0x5d4326, p: [x * 1.28, 1.95, 2.5] });
     }
-    // cargo
     const gifts = [[-0.75, 2.1, 1.55, 0.62, 0x2f8f56], [0.72, 2.05, 1.6, 0.56, 0x3f7fc4], [0.75, 2.52, 1.45, 0.42, 0xd13340], [-0.72, 2.58, 1.6, 0.36, 0x7b4aa8]];
     parts.push({ g: sph(0.62), c: 0x9a744a, p: [0, 2.0, 1.5], s: [1, 1.05, 0.85] }, { g: ring(0.32, 0.12), c: 0x9a744a, p: [0, 2.62, 1.5], r: [Math.PI / 2, 0, 0] },
       { g: tube([[0.05, 2.55, 1.5], [0.1, 3.05, 1.5], [0.3, 3.15, 1.5], [0.42, 2.95, 1.5]], 0.07), c: 0xf4ede0 });
@@ -163,7 +159,6 @@ export class Sleigh {
     return true;
   }
 
-  /** World position of the blaster muzzle. */
   muzzle(target) { return target.set(this.x + 0.1 - Math.sin(this.aimYaw) * 1.6, this.y + 2.75, -2.2); }
 
   update(dt, speed) {

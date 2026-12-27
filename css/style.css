@@ -17,7 +17,6 @@ h1, h2, strong, #boss-bar span, #weapon, .level-badge, #score { font-family: Gre
 #scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 #loading, .notice { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 22px; background: var(--night); }
 
-/* Buttons: enamel plates with a brass rim, borrowed from the sleigh */
 button { font: 800 18px/1 Alegreya, sans-serif; color: var(--fur); cursor: pointer; padding: 14px 20px; min-height: 48px; border-radius: 8px;
   border: 2px solid var(--brass); background: rgb(42 24 48 / .82); transition: transform .12s, background .12s; }
 button:hover { background: rgb(72 38 72 / .92); }
@@ -29,7 +28,6 @@ button.primary:hover { background: #c92837; }
 .actions.column { flex-direction: column; }
 kbd { font: 800 14px/1 Alegreya, sans-serif; display: inline-block; min-width: 24px; text-align: center; padding: 5px 7px; border-radius: 5px; background: var(--ink); color: var(--fur); }
 
-/* Screens */
 .screen { position: fixed; inset: 0; padding: clamp(20px, 5vw, 64px); }
 .centre { display: grid; place-items: center; overflow: auto; background: rgb(20 12 40 / .55); }
 .dim { background: rgb(20 12 40 / .7); }
@@ -57,7 +55,6 @@ dt { font-size: 15px; color: #6b5160; }
 dd { margin: 0; font: 800 28px/1.1 Grenze, serif; font-variant-numeric: tabular-nums; }
 #result-rank { font: 800 24px/1.1 Grenze, serif; color: #24704a; margin-top: 12px; }
 
-/* Briefing */
 .card.wide { max-width: 1040px; width: 100%; }
 .card h3 { font: 800 25px/1 Grenze, serif; color: var(--red); margin-bottom: 5px; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
@@ -71,7 +68,6 @@ dd { margin: 0; font: 800 28px/1.1 Grenze, serif; font-variant-numeric: tabular-
 #brief[data-mode=easy] .hard, #brief[data-mode=hard] .easy, .touch { display: none; }
 @media (pointer: coarse) { .keys { display: none; } .touch { display: inline; } }
 
-/* Heads-up display */
 #play { position: fixed; inset: 0; pointer-events: none; text-shadow: var(--shadow); }
 #play button { pointer-events: auto; }
 .hud-left { position: absolute; left: var(--edge); top: 16px; display: grid; gap: 10px; }
@@ -133,7 +129,6 @@ dd { margin: 0; font: 800 28px/1.1 Grenze, serif; font-variant-numeric: tabular-
 .veil.on { animation: fade .6s ease-out both; }
 @keyframes fade { from { opacity: .85; } to { opacity: 0; } }
 
-/* Cut-ins: a slanted slice of the concept art tears across the screen */
 .cut { position: fixed; inset: 0; pointer-events: none; visibility: hidden; overflow: hidden; }
 .cut .band { position: absolute; left: -5%; right: -5%; top: 22%; height: 52%; clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%); background: linear-gradient(#5f564e, #7b7167); }
 #cut-boss .band { background: linear-gradient(#5d6a76, #93a2ae); }

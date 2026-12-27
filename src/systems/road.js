@@ -1,4 +1,3 @@
-/** Everything on the road that is not a snowman: cookies, candy canes, ice hazards and thrown ice. */
 import * as THREE from 'three';
 import { RUN, PLAYER } from '../config.js';
 import { sculpt, box, sph, cyl, cone, tube, halo } from '../core/toolkit.js';
@@ -66,7 +65,6 @@ export class Road {
     this.pools[item.type].push(item.object);
   }
 
-  /** Move items and report contacts with the sleigh team through `on.collect(item)` and `on.crash(item)`. */
   update(dt, speed, sleigh, on) {
     for (const item of this.items) {
       item.age += dt;

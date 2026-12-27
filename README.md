@@ -1,88 +1,68 @@
 # Thaw the Halls
 
-**A 3D Christmas runner-shooter where you win by being kind, very quickly, with a cannon.**
+A 3D Christmas runner-shooter that runs in the browser. You ride Santa's sleigh, fire presents at frozen snowmen to thaw them out, and take on a giant snowman called Lord Frostbite at the end.
 
-Lord Frostbite has frozen every snowman's heart. Ride Santa's sleigh through four snowbound chapters, give each frozen snowman a present, and bring everyone you rescued to the final battle.
+**Play it here: https://ezekieltony.github.io/thaw-the-halls/**
 
-### [Play it in your browser](https://ezekieltony.github.io/thaw-the-halls/)
-
-No install and no sign-in. Works on desktop and mobile.
+Nothing to install. It works on a laptop and on a phone.
 
 ![Gameplay](docs/screenshots/gameplay.gif)
 
-## Contents
+## About the project
 
-- [Overview and objectives](#overview-and-objectives)
-- [Festival theme](#festival-theme)
-- [What makes it different](#what-makes-it-different)
-- [How to play](#how-to-play)
-- [Features and mechanics](#features-and-mechanics)
-- [Screenshots](#screenshots)
-- [Technology](#technology)
-- [Architecture and project structure](#architecture-and-project-structure)
-- [Run it locally](#run-it-locally)
-- [Testing](#testing)
-- [Credits](#credits)
-- [Licence](#licence)
+This is my entry for Round 2 (Festival-Based Game Development) of the Unstop Igniters Club competition at SRM University-AP.
 
-## Overview and objectives
+I had three goals:
 
-Thaw the Halls was made for Round 2 (Festival-Based Game Development) of the Unstop Igniters Club challenge, SRM University-AP. It set out to:
-
-1. Turn Christmas into **mechanics**, not only decoration. Giving presents is the attack, warmth is the health system, and a Christmas tree is the ultimate weapon.
-2. Be complete in one sitting: story, tutorial, four chapters, a two-phase boss and an ending in about four to five minutes.
-3. Open instantly from a link, on any modern device.
+- use Christmas in the actual gameplay and not only in the visuals
+- make a full game with a start, a middle and a boss fight, not a demo
+- have it open from a link with no setup
 
 ## Festival theme
 
-The game takes place on **Christmas Eve**.
+The festival is Christmas, and the game happens on Christmas Eve. Lord Frostbite has frozen the hearts of all the snowmen and they are trying to stop the sleigh. Santa fixes that the only way he knows, by giving everyone presents.
 
-| Christmas tradition | In the game |
+| Christmas | In the game |
 |---|---|
-| Giving presents | Gifts are your ammunition, and the right gift matters more than the number you throw |
-| Delivering presents to homes | Houses along the road turn to gold when they are waiting for a delivery |
-| Santa's sleigh and reindeer | The vehicle: a four-reindeer team that gallops, hops and leans into turns |
-| Milk and cookies for Santa | Cookies give XP, and every 15 restore a heart |
-| Candy canes | Seven seconds of rapid fire |
-| Building snowmen | Four kinds of enemy, who become friends |
-| The Christmas tree | The Tannenbaum Smash, Santa's special move |
-| Carols | A different carol for every chapter, and the *Carol of the Bells* melody for the boss |
+| Presents | Your ammo. They thaw snowmen, they don't hurt them |
+| Sleigh and reindeer | What you drive |
+| Presents for every home | Houses turn gold when you can deliver to them |
+| Cookies | XP, and 15 of them give a heart back |
+| Candy canes | Rapid fire for 7 seconds |
+| Christmas tree | Santa's special move |
+| Carols | Each chapter has a different one |
 
-## What makes it different
+## What's different about it
 
-**You win by noticing what people need.** On Hard, every frozen snowman has a wish above his head: a scarf, a hot cocoa or a teddy bear. Only that present will thaw him, and the boss is no exception, so you dodge and read hearts at the same time.
+You don't kill anyone. When a snowman thaws he puts on a Santa hat and jumps over to run beside your sleigh. Everyone you saved is there for the boss fight and throws snowballs with you, so saving more of them makes the ending easier. Even the boss gets thawed and not destroyed.
 
-**Every enemy you beat becomes an ally.** Once a snowman's heart thaws, he puts on a Santa hat and leaps straight into the parade beside your sleigh. In the final battle everyone you rescued pelts Lord Frostbite with snowballs. The better you treated people on the way, the easier the ending is.
+On Hard, each snowman wants a certain gift (a scarf, cocoa or a teddy) and only that one works on him. So you're dodging ice and picking the right gift at the same time. The boss does the same thing and keeps changing his mind.
 
-**The boss is not destroyed either.** The final blow thaws him, and he goes home happy.
+## Controls
 
-## How to play
-
-| Action | Keyboard and mouse | Touch |
+| | Keyboard and mouse | Phone |
 |---|---|---|
-| Change lane | `←` `→` or `A` `D` | Swipe sideways |
-| Jump | `Space`, `↑` or `W` | Swipe up |
-| Fire gifts | Hold click to aim anywhere, or hold `F` (own lane) | Automatic |
-| Choose gift (Hard) | `1` `2` `3`, `Q` or mouse wheel | Tap a gift |
-| Tannenbaum Smash | `E` when the star is full | Tap the star |
+| Change lane | `A` `D` or `←` `→` | Swipe left / right |
+| Jump | `Space`, `W` or `↑` | Swipe up |
+| Fire | Hold click to aim, or hold `F` for your own lane | Automatic |
+| Pick a gift (Hard) | `1` `2` `3`, `Q` or mouse wheel | Tap it |
+| Tree smash | `E` when the star is full | Tap the star |
 | Pause / mute | `P` or `Esc` / `M` | Pause button |
 
-## Features and mechanics
+## Features
 
-- **Two ways to play:** Easy has one sack of gifts that thaw anyone. Hard has three gifts, and only the right one works.
-- **A picture briefing** before every ride explains the rules of the chosen difficulty.
-- **Four chapters**, each with its own sky, scenery and enemy mix: Candlewick Village, The Whispering Pines, Lantern Lake and Shiverglass Pass.
-- **Golden houses:** a house glows gold for exactly as long as you can reach it. Click it for 300 points.
-- **A growing parade** of rescued snowmen beside the sleigh.
-- **Four snowmen:** the walker, the weaving runner, the armoured pothead and the ice-throwing brute.
-- **Five weapon tiers** unlocked with XP, from the single Gift Blaster to the triple-shot, splash-thawing Sack of Plenty.
-- **Christmas spirit meter:** thaws, cookies and candy canes fill the star that powers the special move.
-- **Tannenbaum Smash:** Santa buffs up, leaps from the sleigh and swings a whole Christmas tree.
-- **Two-phase boss battle:** ice volley, ground wave, sweeping frost breath and reinforcements, then the hat comes off and icicles start to fall. On Hard he keeps changing his mind about the present he wants.
-- **Checkpoints** at every chapter and at the boss.
-- **Streak multiplier up to x5**, end-of-run rank and a saved best score.
-- **Accessibility:** full keyboard play, reduced-motion support, mute, and danger shown by position and sound as well as colour.
-- **Adaptive quality:** lowers resolution, then shadows, on slower devices.
+- Easy and Hard modes. Easy has one gift that works on everyone
+- Four chapters with their own look and music: Candlewick Village, The Whispering Pines, Lantern Lake and Shiverglass Pass
+- Four types of snowmen: a normal one, a fast one that switches lanes, a tough one wearing a pot, and one that throws ice
+- Five weapon levels that you unlock with XP
+- Golden houses to click for 300 extra points
+- Tannenbaum Smash: Santa gets huge and swings a Christmas tree
+- A boss fight with two phases
+- Checkpoints at each chapter and at the boss
+- Streak multiplier, final rank and a saved best score
+- Lowers its own graphics quality on slow devices
+
+A full run takes about four to five minutes.
 
 ## Screenshots
 
@@ -90,68 +70,64 @@ The game takes place on **Christmas Eve**.
 |---|---|
 | ![Title screen](docs/screenshots/01-title.jpg) | ![Candlewick Village](docs/screenshots/02-village.jpg) |
 | ![The Whispering Pines](docs/screenshots/03-pines.jpg) | ![Lantern Lake](docs/screenshots/04-lake.jpg) |
-| ![Boss battle with rescued allies](docs/screenshots/05-boss.jpg) | ![The second phase](docs/screenshots/06-fury.jpg) |
-| ![Tannenbaum Smash](docs/screenshots/07-tree-smash.jpg) | ![Special move cut-in](docs/screenshots/08-cut-in.jpg) |
+| ![Boss fight](docs/screenshots/05-boss.jpg) | ![Boss phase two](docs/screenshots/06-fury.jpg) |
+| ![Tannenbaum Smash](docs/screenshots/07-tree-smash.jpg) | ![Special move](docs/screenshots/08-cut-in.jpg) |
 
-## Technology
+## Tech used
 
-| Area | Choice | Why |
-|---|---|---|
-| Language | JavaScript (ES modules) | Runs natively, with no build step |
-| 3D | [Three.js](https://threejs.org) r188 (WebGL) | Small, fast to load, works everywhere |
-| Models | Built in code from primitives | Consistent style and no model downloads |
-| Look | Toon ramp, ink outlines and a curved-world vertex shader | Matches the hand-painted concept art |
-| Sky | Custom GLSL shader | Stars, moon, aurora and mountains in one draw call |
-| Audio | Web Audio API synthesis | No audio files |
-| Interface | HTML and CSS | Sharp text, accessible controls |
-| Tests | Node's built-in test runner | No dependencies |
-| Hosting | GitHub Pages | Served straight from the repository |
+- **JavaScript** (ES modules, no build step)
+- **Three.js** r188 for the 3D
+- **GLSL** for the sky and the curved road
+- **Web Audio API** for all the music and sound effects, so there are no audio files
+- **HTML and CSS** for the menus and HUD
+- **Node's test runner** for the unit tests
+- **GitHub Pages** for hosting
 
-## Architecture and project structure
+The 3D models are built in code out of basic shapes, with toon shading and black outlines to match the character art.
 
-`Game` is the director. It owns the state machine and rules, and connects systems that do not know about each other. Input produces intents, and the interface only reads state.
+## How it's put together
+
+`game.js` runs everything. It keeps track of the current state (title, run, boss, special move and so on) and updates the other parts every frame. Those parts mostly don't know about each other.
 
 ```mermaid
 flowchart LR
-  Input -->|intents| Game
+  Input --> Game
   Game --> Entities[Sleigh, Santa, Snowmen, Boss]
   Game --> Systems[Gifts, Houses, Road, Spawner, Effects]
   Game --> World
-  Game -->|state| HUD
+  Game --> HUD
   Game --> Sound
-  Config[(config.js)] --> Game
-  Rules[(progression.js)] --> Game
 ```
 
 ```
 thaw-the-halls/
-├── index.html              Page shell, menus and HUD markup
-├── css/style.css           Interface styling
+├── index.html
+├── css/style.css
 ├── src/
-│   ├── main.js             Entry point, wiring, frame loop, adaptive quality
-│   ├── config.js           All balance values in one place
+│   ├── main.js              starts the game, main loop
+│   ├── config.js            speeds, health, damage, colours
 │   ├── core/
-│   │   ├── game.js         State machine and game rules
-│   │   ├── wishes.js       The three gifts, their icons and speech bubbles
-│   │   ├── progression.js  Pure rules: XP, streaks, ranks (unit tested)
-│   │   ├── toolkit.js      Modelling toolkit, toon materials, curved world
-│   │   ├── input.js        Keyboard, mouse and touch
-│   │   └── audio.js        Synthesised music and effects
-│   ├── entities/           Santa, sleigh, snowmen, boss
-│   ├── systems/            Gifts, houses, road items, spawner, particles
-│   ├── ui/hud.js           DOM interface
-│   └── world/world.js      Sky, road, scenery, snowfall, lighting
-├── assets/                 Icon and concept art
-├── vendor/                 Three.js and fonts, with their licences
-├── tests/                  Unit tests
-└── docs/                   Design and architecture notes, screenshots
+│   │   ├── game.js          game states and rules
+│   │   ├── progression.js   XP, streaks, ranks
+│   │   ├── wishes.js        the three gifts and their icons
+│   │   ├── toolkit.js       helpers for building the 3D models
+│   │   ├── input.js         keyboard, mouse, touch
+│   │   └── audio.js         music and sound effects
+│   ├── entities/            santa, sleigh, snowmen, boss
+│   ├── systems/             gifts, houses, road items, spawner, particles
+│   ├── ui/hud.js            menus and HUD
+│   └── world/world.js       sky, road, scenery, snow
+├── assets/                  character art and guide pictures
+├── vendor/                  Three.js and fonts
+├── tests/
+└── docs/
 ```
 
-More detail: [Game design](docs/GAME_DESIGN.md) and [Architecture](docs/ARCHITECTURE.md).
+There's more in [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Run it locally
+## Running it locally
 
-You need a static file server, because browsers block ES modules opened directly from disk. There is nothing to install or build.
+There is nothing to build, but it needs a local server because browsers don't load ES modules straight from a file.
 
 ```bash
 git clone https://github.com/ezekieltony/thaw-the-halls.git
@@ -159,27 +135,26 @@ cd thaw-the-halls
 python3 -m http.server 8080
 ```
 
-Open <http://localhost:8080>. Any other static server works too, for example `npx serve`.
+Then open http://localhost:8080
 
-**Deploying:** push to GitHub, then choose *Settings → Pages → Deploy from a branch → main / root*.
+To host your own copy, push it to GitHub and turn on Pages for the `main` branch.
 
-## Testing
+## Tests
 
 ```bash
 npm test
 ```
 
-The tests cover level thresholds, streak multipliers, ranks, and the guarantee that hazards never block every lane. Adding `?debug` to the address stops the frame loop and exposes the game as `window.__thaw`, so scripts can step it.
+These check the XP levels, streaks, ranks, and that obstacles never block all three lanes.
 
 ## Credits
 
-- **Concept and game design:** Ezekiel Tony
-- **Character concept art:** supplied by Ezekiel Tony, made with an AI image generator
-- **Development assistance:** built with Claude (Anthropic); AI tools are permitted by the challenge rules
-- **Three.js:** MIT licence, [threejs.org](https://threejs.org)
-- **Fonts:** Grenze Gotisch and Alegreya Sans, SIL Open Font Licence, via [Fontsource](https://fontsource.org)
-- **Melodies:** *Jingle Bells* (James Lord Pierpont, 1857), *We Wish You a Merry Christmas*, *Deck the Halls* and *God Rest Ye Merry, Gentlemen* (traditional), and *Shchedryk* (Mykola Leontovych, 1916), all in the public domain and arranged in code for this game
+- Game idea and design: Ezekiel Tony
+- Character images: made with an AI image generator
+- [Three.js](https://threejs.org) (MIT)
+- Fonts: Grenze Gotisch and Alegreya Sans (SIL Open Font License), from [Fontsource](https://fontsource.org)
+- Music: chiptune versions of Jingle Bells (J. L. Pierpont, 1857), We Wish You a Merry Christmas, Deck the Halls and God Rest Ye Merry, Gentlemen (traditional), and Shchedryk / Carol of the Bells (M. Leontovych, 1916). All of these tunes are in the public domain
 
-## Licence
+## License
 
-Source code is released under the [MIT Licence](LICENSE). Bundled third-party files keep their own licences in [`vendor/`](vendor).
+[MIT](LICENSE). The files in `vendor/` keep their own licenses.

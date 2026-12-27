@@ -1,4 +1,3 @@
-/** DOM layer: menus, heads-up display, banners and cut-ins. Knows nothing about 3D. */
 import { LEVELS, PLAYER, SPIRIT } from '../config.js';
 import { WISHES, wishIcon } from '../core/wishes.js';
 import { comboMultiplier } from '../core/progression.js';
@@ -38,11 +37,11 @@ export class Hud {
     $('play').hidden = !['play', 'paused'].includes(screen);
     if (screen === 'title') {
       let best = 0;
-      try { best = Number(localStorage.getItem('thaw-best')) || 0; } catch { /* storage unavailable */ }
+      try { best = Number(localStorage.getItem('thaw-best')) || 0; } catch {}
       $('best').textContent = best ? `Best score ${best.toLocaleString()}` : '';
     }
     if (screen === 'play') { this.prompt(''); this.cache = {}; }
-    // No autofocus on the result screen: a held fire key would press the button straight away.
+    // no focus on the result screen, holding a key would press the button
     if (['play', 'result'].includes(screen)) document.activeElement?.blur();
     else $(screen)?.querySelector('button')?.focus({ preventScroll: true });
   }
@@ -59,7 +58,6 @@ export class Hud {
     return true;
   }
 
-  /** Only touch the DOM when a value changed. */
   set(key, value, apply) {
     if (this.cache[key] === value) return;
     this.cache[key] = value;
@@ -96,7 +94,7 @@ export class Hud {
 
   restart(el, className) {
     el.classList.remove(className);
-    void el.offsetWidth; // restart the CSS animation
+    void el.offsetWidth; // restarts the css animation
     el.classList.add(className);
   }
 
@@ -138,7 +136,6 @@ export class Hud {
     setTimeout(() => this.show('result'), won ? 300 : 900);
   }
 
-  /** Show the rules for one difficulty on the briefing screen. */
   setDifficulty(name) {
     const hard = name === 'hard';
     $('brief').dataset.mode = name;

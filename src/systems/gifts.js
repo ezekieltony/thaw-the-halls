@@ -1,4 +1,3 @@
-/** Santa's gift projectiles: pooled, gently homing presents. */
 import * as THREE from 'three';
 import { GIFT } from '../config.js';
 import { sculpt, box, ring } from '../core/toolkit.js';
@@ -25,7 +24,6 @@ export class Gifts {
     });
   }
 
-  /** @param {{point: () => THREE.Vector3|null}|null} target homing target, or null to fly along `direction` */
   fire(from, direction, target, wish) {
     const gift = this.pool.find((g) => !g.live && g.wish === wish);
     if (!gift) return;

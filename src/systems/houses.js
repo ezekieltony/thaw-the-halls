@@ -1,4 +1,3 @@
-/** Homes waiting for a delivery. A house turns to gold for exactly as long as a gift can reach it. */
 import * as THREE from 'three';
 import { DELIVERY } from '../config.js';
 import { halo, pick, toon } from '../core/toolkit.js';
@@ -46,7 +45,6 @@ export class Houses {
 
   deliver(house) { house.done = true; house.age = 0; }
 
-  /** @param {() => void} onOpen called when a house lights up */
   update(dt, speed, onOpen) {
     for (const h of this.pool) {
       if (!h.active) continue;

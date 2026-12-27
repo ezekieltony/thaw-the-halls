@@ -1,4 +1,3 @@
-/** Decides what the road throws at the player. Opens with a scripted lesson, then mixes patterns by stage. */
 import { DELIVERY, LANES, RUN } from '../config.js';
 import { pickHazardLanes } from '../core/progression.js';
 import { pick, rand } from '../core/toolkit.js';
@@ -55,7 +54,6 @@ export class Spawner {
     this.last = '';
   }
 
-  /** Resume from a checkpoint without repeating the lesson. */
   skipLesson() { this.lesson = LESSON.length; this.wait = 1; }
 
   update(dt, time, progress, stage, game) {

@@ -1,43 +1,48 @@
-# Architecture
+# How the code works
 
-## State machine
+## Game states
 
 ```mermaid
 stateDiagram-v2
   [*] --> title
   title --> run
-  run --> special: spirit full
-  boss --> special: spirit full
+  run --> special: star full
+  boss --> special: star full
   special --> run
   special --> boss
   run --> bossIntro: 168 s
   bossIntro --> boss
-  boss --> finisher: boss health 0
+  boss --> finisher: boss at 0
   finisher --> special
-  special --> won: finishing blow
+  special --> won: last hit
   run --> lost
   boss --> lost
   lost --> run: retry chapter
   lost --> bossIntro: retry boss
 ```
 
-`Game.step(dt)` advances one frame. It never reads the clock or renders, so automated play-tests can run a full game in seconds.
+`Game.step(dt)` moves the game forward by one frame. It doesn't do any drawing, so a script can play through a whole run quickly for testing (open the page with `?debug`).
 
-## Rendering
+## Models
 
-- **Sculpting.** `sculpt()` in `toolkit.js` merges coloured primitives into one geometry. Each model needs up to three draws: lit surface, ink outline and glowing parts. Geometry is cached and shared between instances.
-- **Outlines.** A back-face copy is pushed out along averaged corner normals, stored in a `hull` attribute so hard edges leave no gaps.
-- **Curved world.** Three.js's shared projection chunk is patched to lower each vertex by the square of its distance. The shadow pass keeps the original chunk, so shadows stay attached.
-- **Sky.** One shader draws the gradient, stars, moon, aurora and two mountain ridges. Chapters blend by interpolating its colours with the fog and lights.
+`sculpt()` in `toolkit.js` takes a list of coloured shapes and merges them into one mesh. It adds the outline by drawing a slightly bigger copy inside out. Each model is only built once and then shared.
 
-## Endless road
+## Curved road
 
-The sleigh stays near the origin and the world moves towards it. Scenery uses a fixed number of slots. When one passes the camera it returns to the horizon with a model suited to the current chapter. Enemies, gifts, houses and road items are pooled.
+Three.js uses the same bit of shader code to project every vertex. The game changes that code so things drop lower the further away they are. Shadows still use the original version, or they would come loose from the objects.
+
+## Sky
+
+The gradient, stars, moon, aurora and mountains are all one shader. When the chapter changes, its colours fade together with the fog and lights.
+
+## The road
+
+The sleigh stays in place and the world moves towards it. Trees and houses that go past the camera are sent back to the horizon with a new model. Snowmen, gifts and pickups are reused as well.
 
 ## Aiming
 
-Targets are ranked by distance from the cursor when clicking, or by lane when using the keyboard or touch. The first gift only homes on targets that qualify as locked. Extra gifts from higher weapon tiers may seek others.
+With the mouse, gifts go for the target closest to the cursor. With `F` or on a phone, they go for the closest one in your lane. The extra gifts from higher weapon levels can pick other targets.
 
-## Audio
+## Sound
 
-Music is scheduled 250 ms ahead on the audio clock, which keeps it steady when frames drop. Effects are short oscillator and noise envelopes.
+Notes are scheduled a quarter of a second ahead with the Web Audio clock so the music stays in time even if the frame rate drops.

@@ -1,4 +1,3 @@
-/** The three gifts a frozen heart can wish for. Each has its own colour and icon, so colour is never the only cue. */
 import * as THREE from 'three';
 
 export const WISHES = [
@@ -10,7 +9,7 @@ export const WISHES = [
 const DRAW = {
   scarf(x) {
     x.lineWidth = 17; x.lineCap = 'round';
-    x.beginPath(); x.moveTo(14, 26); x.quadraticCurveTo(50, 56, 86, 26); x.stroke();   // wrap
+    x.beginPath(); x.moveTo(14, 26); x.quadraticCurveTo(50, 56, 86, 26); x.stroke();
     x.save(); x.translate(44, 44); x.rotate(0.22); x.fillRect(-9, 0, 18, 40); x.restore();
     x.save(); x.translate(58, 44); x.rotate(-0.3); x.fillRect(-9, 0, 18, 50); x.restore();
     x.strokeStyle = x.inner; x.lineWidth = 5; x.lineCap = 'butt';
@@ -30,7 +29,6 @@ const DRAW = {
   },
 };
 
-/** Draw a wish badge on a 128px canvas. */
 function badge(index) {
   const { name, color } = WISHES[index];
   const paint = `#${color.toString(16).padStart(6, '0')}`;
@@ -58,7 +56,6 @@ const all = () => (badges ??= WISHES.map((_, i) => badge(i)));
 export const wishIcon = (index) => all()[index].toDataURL();
 
 let materials;
-/** A speech-bubble badge that floats over a character's head. Change it with `setWish`. */
 export function createWishBubble(size = 1.7) {
   materials ??= all().map((canvas) => {
     const map = new THREE.CanvasTexture(canvas);
