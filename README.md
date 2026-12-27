@@ -52,7 +52,7 @@ The game takes place on **Christmas Eve**.
 
 **You win by noticing what people need.** On Hard, every frozen snowman has a wish above his head: a scarf, a hot cocoa or a teddy bear. Only that present will thaw him, and the boss is no exception, so you dodge and read hearts at the same time.
 
-**Every enemy you beat becomes an ally.** Once a snowman's heart thaws: he puts on a Santa hat and leaps straight into the parade beside your sleigh. In the final battle everyone you rescued pelts Lord Frostbite with snowballs. The better you treated people on the way, the easier the ending is.
+**Every enemy you beat becomes an ally.** Once a snowman's heart thaws, he puts on a Santa hat and leaps straight into the parade beside your sleigh. In the final battle everyone you rescued pelts Lord Frostbite with snowballs. The better you treated people on the way, the easier the ending is.
 
 **The boss is not destroyed either.** The final blow thaws him, and he goes home happy.
 
