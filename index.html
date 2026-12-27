@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thaw the Halls</title>
+  <meta name="claude:search" content="A 3D Christmas runner-shooter game. Steer Santa's sleigh between three lanes, fire gifts to thaw frozen snowmen, collect cookies and candy canes, and swing a Christmas tree at the giant snowman Lord Frostbite. Cel-shaded winter night scenes; plays with keyboard, mouse or touch.">
+  <meta name="description" content="A 3D Christmas runner-shooter. Ride Santa's sleigh, thaw frozen snowmen with gifts and swing a Christmas tree at Lord Frostbite.">
+  <meta name="theme-color" content="#1a1433">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Game view"></canvas>
+  <p id="loading">Harnessing the reindeer…</p>
+  <p id="no-webgl" class="notice" hidden>This game needs WebGL. Please open it in an up-to-date browser with hardware acceleration on.</p>
+
+  <section id="play" hidden>
+    <div class="hud-left">
+      <div id="hearts" role="img"></div>
+      <div class="level"><span class="level-badge" id="level">1</span>
+        <div><div id="weapon">Gift Blaster</div><div class="bar xp"><i id="xp"></i></div></div></div>
+      <div id="rapid"></div>
+    </div>
+    <div class="hud-top">
+      <div id="journey" aria-hidden="true"><div class="bar"><i id="journey-fill"></i></div><b id="journey-sleigh"></b><b class="skull"></b></div>
+      <div id="boss-bar" hidden><span>Lord Frostbite</span><div class="bar"><i id="boss-fill"></i></div></div>
+    </div>
+    <div class="hud-right">
+      <button id="pause-button" class="icon" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button>
+      <div class="tally"><div id="score">0</div><div><span id="saved">0</span> thawed</div><div id="delivered"></div><div id="combo"></div></div>
+    </div>
+    <div id="gifts" role="group" aria-label="Choose a gift"></div>
+    <button id="star" aria-label="Christmas spirit"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 3 6.3 13.6 14.9 1.8-11 10.2 2.9 14.7L24 36l-13.1 7.3 2.9-14.7-11-10.2 14.9-1.8z"/></svg><kbd>E</kbd></button>
+    <div id="hint" role="status"></div>
+    <button id="prompt" hidden></button>
+    <div id="banner"><span id="banner-kicker"></span><strong id="banner-title"></strong></div>
+    <div id="popups" aria-hidden="true"></div>
+  </section>
+
+  <div id="cut-boss" class="cut" aria-hidden="true"><div class="band"><img src="assets/images/frostbite.webp" alt=""></div><strong>Lord Frostbite</strong></div>
+  <div id="cut-smash" class="cut" aria-hidden="true"><div class="band"><img src="assets/images/buff-santa.webp" alt=""></div><strong>Tannenbaum Smash</strong></div>
+  <div id="hurt" class="veil"></div>
+  <div id="flash" class="veil"></div>
+
+  <main id="title" class="screen" hidden>
+    <h1>Thaw <span>the</span><br>Halls</h1>
+    <p>Lord Frostbite has frozen every snowman's heart. Santa has a sleigh, four reindeer and a cannon full of presents.</p>
+    <div class="actions"><button id="start" class="primary">Start the ride</button><button id="open-help">How to play</button><button data-mute>Sound: on</button></div>
+    <p id="best"></p>
+  </main>
+
+  <section id="story" class="screen centre" hidden>
+    <div id="story-card" class="card book"><img id="story-image" src="assets/images/sleigh.webp" alt=""><div>
+      <h2 id="story-title"></h2><p id="story-text"></p>
+      <div class="actions"><button id="story-next" class="primary">Next</button><button id="story-skip">Skip story</button></div></div></div>
+  </section>
+
+  <section id="brief" class="screen centre" data-mode="easy" hidden>
+    <div class="card wide"><h2>Before you ride</h2>
+      <div class="modes" role="group" aria-label="Difficulty">
+        <button id="mode-easy" aria-pressed="true"><b>Easy</b><span>One kind of gift. Any gift thaws a snowman.</span></button>
+        <button id="mode-hard" aria-pressed="false"><b>Hard</b><span>Three gifts. Only the right one works.</span></button>
+      </div>
+      <ul class="guide">
+        <li><img id="brief-snowman" src="assets/images/guide-thaw.webp" alt=""><div><h3>Thaw the snowmen</h3>
+          <p class="easy">Fire gifts at them. <span class="keys">Hold <kbd>click</kbd> to aim, or hold <kbd>F</kbd>.</span><span class="touch">Santa fires by himself, so steer into their lane.</span></p>
+          <p class="hard">Only the gift above his head thaws him, and the boss is the same. <span class="keys">Pick it with <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, then hold <kbd>click</kbd>.</span><span class="touch">Tap it at the bottom of the screen.</span></p></div></li>
+        <li><img src="assets/images/guide-jump.webp" alt=""><div><h3>Jump the ice</h3>
+          <p><span class="keys">Press <kbd>Space</kbd> to jump low ice.</span><span class="touch">Swipe up to jump low ice.</span> Tall ice is too high, so <span class="keys">change lane with <kbd>A</kbd> <kbd>D</kbd>.</span><span class="touch">swipe sideways to change lane.</span></p></div></li>
+        <li><img src="assets/images/guide-house.webp" alt=""><div><h3>Golden houses</h3>
+          <p><span class="keys">Click a house while it is golden</span><span class="touch">Drive on the side of a golden house</span> to deliver a present for 300 extra points.</p></div></li>
+        <li><img src="assets/images/guide-treats.webp" alt=""><div><h3>Grab the treats</h3>
+          <p>Cookies give XP, and 15 restore a heart. Candy canes give rapid fire. When the star is full, <span class="keys">press <kbd>E</kbd></span><span class="touch">tap it</span> for the tree smash.</p></div></li>
+      </ul>
+      <div class="actions"><button id="ride" class="primary">Ride out</button></div></div>
+  </section>
+
+  <section id="help" class="screen centre" hidden>
+    <div class="card"><h2>How to play</h2>
+      <table>
+        <thead><tr><th></th><th>Keyboard and mouse</th><th>Touch</th></tr></thead>
+        <tbody>
+          <tr><th>Change lane</th><td><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></td><td>Swipe sideways</td></tr>
+          <tr><th>Jump</th><td><kbd>Space</kbd>, <kbd>↑</kbd> or <kbd>W</kbd></td><td>Swipe up</td></tr>
+          <tr><th>Fire gifts</th><td>Hold click to aim, or hold <kbd>F</kbd></td><td>Automatic</td></tr>
+          <tr><th>Choose gift (Hard)</th><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, <kbd>Q</kbd> or mouse wheel</td><td>Tap a gift</td></tr>
+          <tr><th>Tree smash</th><td><kbd>E</kbd> when the star is full</td><td>Tap the star</td></tr>
+          <tr><th>Pause, mute</th><td><kbd>P</kbd>, <kbd>M</kbd></td><td>Pause button</td></tr>
+        </tbody>
+      </table>
+      <ul><li>On Hard, only the gift shown above a snowman thaws him.</li><li>Everyone you save rides along and fights beside you at the end.</li><li>Click a house while it is golden for 300 extra points.</li><li>Cookies give XP, and every 15 restore a heart.</li><li>Candy canes give rapid fire. Red marks mean danger.</li></ul>
+      <div class="actions"><button id="close-help" class="primary">Back</button></div></div>
+  </section>
+
+  <section id="paused" class="screen centre dim" hidden>
+    <div class="card small"><h2>Paused</h2><div class="actions column"><button id="resume" class="primary">Keep riding</button><button id="restart">Start over</button><button data-mute>Sound: on</button><button id="quit">Quit to title</button></div></div>
+  </section>
+
+  <section id="result" class="screen centre dim" hidden>
+    <div class="card book"><img id="result-image" src="assets/images/santa.webp" alt=""><div>
+      <h2 id="result-title"></h2><p id="result-text"></p><p id="result-rank"></p>
+      <dl><div><dt>Score</dt><dd id="result-score"></dd></div><div><dt>Snowmen thawed</dt><dd id="result-saved"></dd></div><div><dt>Deliveries</dt><dd id="result-delivered"></dd></div><div><dt>Best</dt><dd id="result-best"></dd></div></dl>
+      <div class="actions"><button id="retry" class="primary">Face Frostbite again</button><button id="again">Ride again</button></div></div></div>
+  </section>
+</body>
+</html>
