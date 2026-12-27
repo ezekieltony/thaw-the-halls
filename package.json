@@ -1,0 +1,12 @@
+{
+  "name": "thaw-the-halls",
+  "version": "1.0.0",
+  "description": "A 3D Christmas runner-shooter built with Three.js",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.js"
+  }
+}
